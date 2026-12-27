@@ -1,0 +1,221 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f4f3ef;
+    color: #141414;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Intro & Outro Sections */
+.intro,
+.outro {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.intro h1,
+.outro h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+/* Spotlight Pinned Section */
+.spotlight {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.spotlight-card {
+    --card-inset: 24px;
+    --card-radius: 24px;
+    --top: 32%;
+    --bottom: 32%;
+    --left: 28%;
+    --right: 28%;
+
+    position: absolute;
+    inset: var(--card-inset);
+    border-radius: var(--card-radius);
+    background-color: #0e0e11;
+    color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Blurry Ambient Background Pseudo-Element */
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    background:
+        radial-gradient(circle at 25% 30%, rgba(120, 80, 255, 0.35), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(255, 110, 80, 0.28), transparent 50%),
+        radial-gradient(circle at 50% 50%, #181820, #09090b 80%);
+    filter: blur(45px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Crop Box Lines */
+.crop-line {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.28);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.crop-line.top {
+    top: var(--top);
+    left: 0;
+    right: 0;
+    height: 1px;
+}
+
+.crop-line.bottom {
+    bottom: var(--bottom);
+    left: 0;
+    right: 0;
+    height: 1px;
+}
+
+.crop-line.left {
+    left: var(--left);
+    top: 0;
+    bottom: 0;
+    width: 1px;
+}
+
+.crop-line.right {
+    right: var(--right);
+    top: 0;
+    bottom: 0;
+    width: 1px;
+}
+
+/* Crop Box Corner Handles */
+.crop-handle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background-color: #ffffff;
+    border: 1px solid #0e0e11;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.crop-handle.tl {
+    top: var(--top);
+    left: var(--left);
+    transform: translate(-50%, -50%);
+}
+
+.crop-handle.tr {
+    top: var(--top);
+    right: var(--right);
+    transform: translate(50%, -50%);
+}
+
+.crop-handle.bl {
+    bottom: var(--bottom);
+    left: var(--left);
+    transform: translate(-50%, 50%);
+}
+
+.crop-handle.br {
+    bottom: var(--bottom);
+    right: var(--right);
+    transform: translate(50%, 50%);
+}
+
+/* Copy Frame (Split Text Corners) */
+.crop-frame {
+    position: absolute;
+    top: var(--top);
+    bottom: var(--bottom);
+    left: var(--left);
+    right: var(--right);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.copy-block {
+    position: absolute;
+    font-size: clamp(1rem, 1.8vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    max-width: 240px;
+    color: #f5f5f7;
+}
+
+.copy-block.top-left {
+    top: 16px;
+    left: 18px;
+}
+
+.copy-block.bottom-right {
+    bottom: 16px;
+    right: 18px;
+    text-align: right;
+}
+
+/* Center Tags & Brackets */
+.tags-wrapper {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+}
+
+.tag-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill-tag {
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.33);
+    filter: blur(8px);
+    will-change: transform, opacity, filter;
+}
+
+.bracket {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.85);
+    user-select: none;
+    pointer-events: none;
+    will-change: transform;
+}

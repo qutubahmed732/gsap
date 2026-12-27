@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>GSAP</title>
+</head>
+
+<body>
+    <section class="intro">
+        <h1>Scroll down to pull the frame apart</h1>
+    </section>
+
+    <section class="spotlight" id="spotlight">
+        <div class="spotlight-card" id="spotlightCard">
+
+            <!-- 4 Crop Box Lines -->
+            <div class="crop-line top"></div>
+            <div class="crop-line bottom"></div>
+            <div class="crop-line left"></div>
+            <div class="crop-line right"></div>
+
+            <!-- 4 Corner Handles -->
+            <div class="crop-handle tl"></div>
+            <div class="crop-handle tr"></div>
+            <div class="crop-handle bl"></div>
+            <div class="crop-handle br"></div>
+
+            <!-- Split Copy Frame -->
+            <div class="crop-frame">
+                <div class="copy-block top-left">Every detail stays neatly framed</div>
+                <div class="copy-block bottom-right">even as the chaos piles up inside.</div>
+            </div>
+
+            <!-- Brackets + 6 Rows of Pill Tags -->
+            <div class="tags-wrapper" id="tagsWrapper">
+                <span class="bracket" id="openBracket">{</span>
+                <span class="bracket" id="closeBracket">}</span>
+
+                <div class="tag-row">
+                    <span class="pill-tag" data-order="1">Design Systems</span>
+                    <span class="pill-tag" data-order="7">Motion Tokens</span>
+                </div>
+                <div class="tag-row">
+                    <span class="pill-tag" data-order="4">ScrollTrigger</span>
+                    <span class="pill-tag" data-order="11">Smooth Lenis</span>
+                    <span class="pill-tag" data-order="2">CSS Variables</span>
+                </div>
+                <div class="tag-row">
+                    <span class="pill-tag" data-order="9">Micro-Interactions</span>
+                    <span class="pill-tag" data-order="5">Grid Layout</span>
+                </div>
+                <div class="tag-row">
+                    <span class="pill-tag" data-order="13">Easing Curves</span>
+                    <span class="pill-tag" data-order="3">Auto-Framing</span>
+                    <span class="pill-tag" data-order="10">Fluid UI</span>
+                </div>
+                <div class="tag-row">
+                    <span class="pill-tag" data-order="6">Zero Clutter</span>
+                    <span class="pill-tag" data-order="14">Modular Code</span>
+                </div>
+                <div class="tag-row">
+                    <span class="pill-tag" data-order="12">Clean Markup</span>
+                    <span class="pill-tag" data-order="8">Pixel Sync</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="outro">
+        <h1>End of sequence</h1>
+    </section>
+
+    <script src="/vendor/gsap/dist/gsap.min.js"></script>
+    <script src="/vendor/gsap/dist/ScrollTrigger.min.js"></script>
+    <script src="/vendor/lenis/dist/lenis.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
